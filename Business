@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dolled By Barbie - Fashion, Beauty & Lifestyle</title>
+<link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>💖</text></svg>">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    background:#fff5f8;
+    color:#333;
+}
+
+header{
+    background:linear-gradient(135deg,#ff4fa3,#ff8ac2);
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+    box-shadow:0 4px 15px rgba(255,79,163,.2);
+}
+
+header h1{
+    font-size:3.5rem;
+    margin-bottom:10px;
+    text-shadow:2px 2px 4px rgba(0,0,0,.1);
+}
+
+header p{
+    font-size:1.2rem;
+    margin:8px 0;
+    font-weight:500;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    background:white;
+    color:#ff4fa3;
+    padding:12px 30px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+    border:none;
+    cursor:pointer;
+    transition:all .3s ease;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.btn-secondary{
+    background:#ff4fa3;
+    color:white;
+    margin:5px;
+    padding:10px 20px;
+    font-size:0.9rem;
+}
+
+.btn-secondary:hover{
+    background:#ff2d7f;
+}
+
+header .hero-text{
+    max-width:800px;
+    margin:auto;
+}
+
+nav{
+    background:white;
+    padding:15px 20px;
+    text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+    position:sticky;
+    top:0;
+    z-index:100;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#ff4fa3;
+    font-weight:bold;
+    transition:color .3s ease;
+    font-size:0.95rem;
+}
+
+nav a:hover{
+    color:#ff2d7f;
+}
+
+.cart-icon{
+    position:relative;
+    cursor:pointer;
+    font-size:1.5rem;
+    transition:transform .3s ease;
+}
+
+.cart-icon:hover{
+    transform:scale(1.1);
+}
+
+.cart-count{
+    position:absolute;
+    top:-8px;
+    right:-8px;
+    background:#ff4fa3;
+    color:white;
+    border-radius:50%;
+    width:24px;
+    height:24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:0.8rem;
+    font-weight:bold;
+}
+
+section{
+    padding:60px 10%;
+}
+
+h2{
+    color:#ff4fa3;
+    text-align:center;
+    margin-bottom:40px;
+    font-size:2.2rem;
+    text-shadow:1px 1px 2px rgba(0,0,0,.05);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:all .3s ease;
+    border:2px solid transparent;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 12px 25px rgba(255,79,163,.15);
+    border-color:#ff4fa3;
+}
+
+.card h3{
+    color:#ff4fa3;
+    margin-bottom:10px;
+    font-size:1.1rem;
+}
+
+.card p{
+    color:#666;
+    line-height:1.6;
+    margin-bottom:15px;
+}
+
+.product-card{
+    position:relative;
+}
+
+.product-price{
+    color:#ff4fa3;
+    font-size:1.3rem;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.product-rating{
+    color:#ffc107;
+    font-size:0.9rem;
+    margin:5px 0;
+}
+
+.quantity-control{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:15px 0;
+}
+
+.quantity-control button{
+    background:#ff4fa3;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:background .3s ease;
+}
+
+.quantity-control button:hover{
+    background:#ff2d7f;
+}
+
+.about{
+    text-align:center;
+    max-width:800px;
+    margin:auto;
+    line-height:1.8;
+    font-size:1.05rem;
+}
+
+.vip{
+    background:linear-gradient(135deg,#ffedf5,#fff);
+    border-radius:20px;
+    text-align:center;
+    padding:50px;
+    border:2px solid #ff4fa3;
+}
+
+.vip ul{
+    list-style:none;
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.vip li{
+    font-size:1.05rem;
+    padding:15px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+
+.contact{
+    text-align:center;
+}
+
+.contact p{
+    font-size:1.05rem;
+    margin:12px 0;
+    color:#555;
+}
+
+.contact a{
+    color:#ff4fa3;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.contact a:hover{
+    text-decoration:underline;
+}
+
+footer{
+    background:linear-gradient(135deg,#ff4fa3,#ff8ac2);
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+    margin-top:50px;
+    box-shadow:0 -4px 15px rgba(255,79,163,.2);
+}
+
+footer h3{
+    margin-bottom:10px;
+}
+
+footer p{
+    margin:5px 0;
+}
+
+/* Cart Modal */
+.modal{
+    display:none;
+    position:fixed;
+    z-index:1000;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background-color:rgba(0,0,0,.5);
+    animation:fadeIn .3s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.modal-content{
+    background-color:#fff5f8;
+    margin:5% auto;
+    padding:30px;
+    border-radius:20px;
+    width:90%;
+    max-width:600px;
+    max-height:80vh;
+    overflow-y:auto;
+    box-shadow:0 10px 40px rgba(0,0,0,.3);
+}
+
+.close-btn{
+    color:#ff4fa3;
+    float:right;
+    font-size:2rem;
+    font-weight:bold;
+    cursor:pointer;
+    background:none;
+    border:none;
+    transition:color .3s ease;
+}
+
+.close-btn:hover{
+    color:#ff2d7f;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px;
+    border-bottom:1px solid #eee;
+    background:white;
+    border-radius:8px;
+    margin-bottom:10px;
+}
+
+.cart-item-details{
+    flex:1;
+}
+
+.cart-item-name{
+    font-weight:bold;
+    color:#333;
+    margin-bottom:5px;
+}
+
+.cart-item-price{
+    color:#ff4fa3;
+    font-weight:bold;
+}
+
+.cart-item-remove{
+    background:#ff4fa3;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:background .3s ease;
+    font-weight:bold;
+}
+
+.cart-item-remove:hover{
+    background:#ff2d7f;
+}
+
+.cart-total{
+    background:linear-gradient(135deg,#ff4fa3,#ff8ac2);
+    color:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:right;
+    margin-top:20px;
+    font-size:1.2rem;
+    font-weight:bold;
+}
+
+.empty-cart{
+    text-align:center;
+    padding:40px;
+    color:#999;
+}
+
+.empty-cart p{
+    font-size:1.1rem;
+    margin:20px 0;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    header h1{
+        font-size:2.5rem;
+    }
+    
+    header p{
+        font-size:1rem;
+    }
+    
+    nav{
+        gap:10px;
+    }
+    
+    nav a{
+        font-size:0.85rem;
+    }
+    
+    section{
+        padding:40px 5%;
+    }
+    
+    h2{
+        font-size:1.8rem;
+    }
+    
+    .grid{
+        grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+        gap:15px;
+    }
+    
+    .modal-content{
+        width:95%;
+        margin:20% auto;
+    }
+    
+    .vip ul{
+        grid-template-columns:1fr;
+    }
+}
+
+.success-message{
+    display:none;
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#4caf50;
+    color:white;
+    padding:20px 30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+    z-index:2000;
+    animation:slideIn .3s ease;
+}
+
+@keyframes slideIn{
+    from{
+        transform:translateX(400px);
+        opacity:0;
+    }
+    to{
+        transform:translateX(0);
+        opacity:1;
+    }
+}
+
+.featured-section{
+    background:linear-gradient(135deg,#ffe0f0,#fff);
+    border-radius:15px;
+    padding:30px;
+    margin:30px 0;
+    border:2px solid #ffb3d9;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="hero-text">
+<h1>💖 Dolled By Barbie 💖</h1>
+<p>Everybody Deserves To Feel Special</p>
+<p>✨ Fashion • Beauty • Lifestyle • Self-Care ✨</p>
+<a href="#shop" class="btn">Shop Now</a>
+</div>
+</header>
+
+<nav>
+<a href="#shop">Shop</a>
+<a href="#birthday">Birthday Room</a>
+<a href="#photos">Photo Spot</a>
+<a href="#vip">VIP Club</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+<div class="cart-icon" onclick="openCart()">
+🛒
+<span class="cart-count" id="cartCount">0</span>
+</div>
+</nav>
+
+<section id="shop">
+<h2>🛍️ Shop Our Collections</h2>
+
+<div class="grid" id="productGrid">
+<!-- Products will be generated by JavaScript -->
+</div>
+</section>
+
+<section id="birthday">
+<h2>🎉 Birthday Celebration Room</h2>
+
+<div class="card featured-section">
+<h3>Celebrate in Style</h3>
+<p>
+Book our birthday room for kids, teens and adults.
+Decorations, balloons, photo backdrops, music and special packages available.
+</p>
+<p><strong>Starting from $150 per booking</strong></p>
+<a href="#contact" class="btn btn-secondary">Book Now</a>
+</div>
+</section>
+
+<section id="photos">
+<h2>📸 Dolled Photo Spot</h2>
+
+<div class="card featured-section">
+<h3>Take Pictures & Make Memories</h3>
+<p>
+Enjoy our dedicated selfie wall and photo area.
+Perfect for birthdays, friend groups and social media content.
+</p>
+<p><strong>Professional Photo Session: $50</strong></p>
+<a href="#contact" class="btn btn-secondary">Book Session</a>
+</div>
+</section>
+
+<section id="vip">
+<div class="vip">
+<h2>💳 Dolled VIP Club</h2>
+
+<p style="font-size:1.1rem; margin-bottom:30px;">Become a VIP member and enjoy exclusive rewards.</p>
+
+<ul>
+<li>🎁 Birthday Gifts & Surprises</li>
+<li>⭐ Reward Points on Every Purchase</li>
+<li>💰 Exclusive Member Discounts</li>
+<li>🔔 Early Access To New Arrivals</li>
+<li>🎊 VIP Giveaways & Contests</li>
+<li>🛍️ Free Shipping on Orders $50+</li>
+</ul>
+
+<a href="#contact" class="btn">Join VIP Club</a>
+
+</div>
+</section>
+
+<section id="about">
+<h2>✨ About Dolled By Barbie ✨</h2>
+
+<div class="about">
+<p>
+Dolled By Barbie was created with one mission:
+to help everyone feel beautiful, confident and special
+regardless of their age or budget.
+</p>
+
+<br>
+
+<p>
+We believe looking good shouldn't cost a fortune.
+From beauty and fashion to self-care and celebrations,
+we provide affordable, high-quality products for everybody.
+</p>
+
+<br>
+
+<p style="font-size:1.3rem; font-weight:bold;">
+✨ Cute. Confident. Affordable. ✨
+</p>
+</div>
+</section>
+
+<section id="contact">
+<h2>📞 Contact Us</h2>
+
+<div class="contact">
+<p><strong>📍 Location:</strong> Jamaica</p>
+<p><strong>📸 Instagram:</strong> <a href="https://instagram.com/DolledByBarbie" target="_blank">@DolledByBarbie</a></p>
+<p><strong>🎵 TikTok:</strong> <a href="https://tiktok.com/@DolledByBarbie" target="_blank">@DolledByBarbie</a></p>
+<p><strong>📱 WhatsApp:</strong> +1 (876) 555-0123</p>
+<p><strong>📧 Email:</strong> <a href="mailto:hello@dolledbybarbie.com">hello@dolledbybarbie.com</a></p>
+</div>
+
+</section>
+
+<!-- Cart Modal -->
+<div id="cartModal" class="modal">
+<div class="modal-content">
+<button class="close-btn" onclick="closeCart()">&times;</button>
+<h2 style="color:#ff4fa3; margin-bottom:30px;">🛒 Your Shopping Cart</h2>
+<div id="cartItems"></div>
+<div id="cartTotal"></div>
+<a href="#contact" class="btn" style="width:100%; text-align:center; margin-top:20px;" onclick="checkout()">Proceed to Checkout</a>
+</div>
+</div>
+
+<div class="success-message" id="successMessage">✓ Added to cart!</div>
+
+<footer>
+<h3>💖 Dolled By Barbie 💖</h3>
+<p>Everybody Deserves To Feel Special</p>
+<p style="margin-top:15px; font-size:0.95rem;">&copy; 2026 Dolled By Barbie. All rights reserved.</p>
+<p style="font-size:0.9rem; margin-top:10px;">Made with 💖 | Serving Jamaica</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
